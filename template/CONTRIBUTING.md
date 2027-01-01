@@ -108,8 +108,9 @@ builds only, where each build gets a cache of its own.
 | `src/lib/api.ts`, `src/lib/session.tsx` | The API client and who is signed in |
 | `src/test/session.tsx` | The server, as tests stand in for it |
 {{/auth}}
+| `src/Opening.tsx` | What the window shows while the application opens; `index.html` carries the same picture as HTML, and a test holds them together |
 | `src/styles.css` | Tailwind, the dowel theme, this product's accent |
-| `public/favicon.svg` | The mark at level S; the line's umbrella mark until this product has one |
+| `public/favicon.svg`, `public/mark.svg` | The mark at levels S and M; the line's umbrella mark until this product has one |
 {{#pwa}}
 | `public/manifest.webmanifest`, `public/sw.js` | What an install reads, and what serves offline |
 {{/pwa}}
@@ -132,8 +133,9 @@ will carry.
 A release is the end of a stage, and furca's release engine runs it from
 [`release.toml`](release.toml): `furca release plan` says what the next
 release is and what stands in its way, and `furca release run` carries it
-out - bump, changelog, gate, commit, push, green CI, tag, publish - then
-checks what went out. The notes of every release end with
+out: the bump, the changelog, the release commit, the push. `ci.yml` checks
+that commit, tags it when everything is green and puts the release out; the
+run waits for it, then checks what went out. The notes of every release end with
 [`.github/release-notes.md`](.github/release-notes.md), a checklist ticked on
 the release page once the release has reached a machine the way a user gets
 it and has been run by hand; `lyrn check --release` says which boxes are
